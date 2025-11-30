@@ -1,0 +1,93 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+  position: relative;
+  height: 600px;
+  width: 450px;
+  border-radius: 50px;
+  overflow: hidden;
+  background: url('https://plus.unsplash.com/premium_photo-1679826780125-a07070522053?q=80&w=627&auto=format&fit=crop') center/cover no-repeat;
+}
+
+@property --rotate{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes bordaerAnimate{
+    from{
+        --rotate:0deg;
+    }
+    to{
+        --rotate:360deg;
+    }
+}
+
+/* border gradient using an absolutely positioned pseudo-element */
+.card::before{
+  content: "";
+  position: absolute;
+  inset: 0;                 /* full size */
+  padding: 5px;             /* thickness of border */
+  border-radius: inherit;
+  background: conic-gradient(from var(--rotate), rgba(218,165,32,1), rgba(0,0,0,0.6));
+  -webkit-mask:
+    linear-gradient(#fff,#fff) content-box, 
+    linear-gradient(#000,#000);               /* punch hole for inner area */
+  -webkit-mask-composite: xor;               /* for webkit */
+  mask-composite: exclude;                   /* for other browsers if supported */
+  pointer-events: none;
+  z-index: 2;
+  animation: bordaerAnimate 5s linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+  opacity: 0;
+  transition: all 0.3 linear;
+}
+
+/* optional: inner dark overlay for mood */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2));
+  z-index: 1;
+  pointer-events: none;
+  animation: bordaerAnimate 5s linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+  opacity: 0;
+  transition: all 0.3 linear;
+}
+
+.card:hover::before,
+.card:hover::after {
+  animation-play-state: running;
+  opacity: 1;
+  cursor: none;
+  box-shadow: 0 0 60px rgba(218, 165, 32, 0.853);
+  transition: all 0.3 linear;
+
+
+}
+.card:hover {
+  box-shadow: 0 0 60px rgba(218, 165, 32, 0.853);
+  transition: all 0.3 linear;
+  cursor: none;
+}
